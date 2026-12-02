@@ -32,6 +32,7 @@ KEYWORDS = {
     34: ["semi-auto"],
     23: ["laser"],
     31: ["impression 3d"],
+    35: ["maslow"],
     22: ["dégau"],
     25: ["scie"],
     28: ["tour"],

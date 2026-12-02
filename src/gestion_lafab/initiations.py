@@ -17,7 +17,7 @@ CATEGORY_OF_ACTIVITY = {
     **dict.fromkeys([20, 21, 22, 25, 28, 29, 33], "bois"),
     **dict.fromkeys([27, 30, 34], "métal"),
     **dict.fromkeys([24, 32], "souple"),
-    **dict.fromkeys([23, 31], "numérique"),
+    **dict.fromkeys([23, 31, 35], "numérique"),
 }
 
 
