@@ -14,6 +14,7 @@ from litestar.plugins.jinja import JinjaTemplateEngine
 from litestar.response import Template
 from litestar.static_files import create_static_files_router
 from litestar.template.config import TemplateConfig
+from litestar.types import Receive, Scope, Send
 
 from gestion_lafab import initiations, reconciliation
 from gestion_lafab.charts import (
@@ -23,7 +24,7 @@ from gestion_lafab.charts import (
     cumulative_chart,
     monthly_initiation_chart,
 )
-from gestion_lafab.config import read_env
+from gestion_lafab.config import DEFAULT_PORT, read_env
 from gestion_lafab.membership import (
     Reading,
     indicator_text,
@@ -39,6 +40,46 @@ CHECKING = "Test en cours…"
 READING = "Lecture de Paheko…"
 RECONCILING = "Rapprochement…"
 NO_EXPORT = "Aucun export des tickets envoyé : ventes de la caisse seulement."
+
+
+class LocalApp(Litestar):
+    """The application, refusing (403) requests not addressed to the local server.
+
+    Applied around the whole routing, so that unknown paths are refused too.
+    """
+
+    def __init__(self, *args, port: int | str, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        self.origins = {f"http://{host}" for host in self.hosts}
+
+    def is_local(self, scope: Scope) -> bool:
+        headers: dict[bytes, list[str]] = {}
+        for name, value in scope["headers"]:
+            headers.setdefault(name, []).append(value.decode("latin-1"))
+        hosts = headers.get(b"host", [])
+        return (
+            bool(hosts)
+            and all(host in self.hosts for host in hosts)
+            and all(o in self.origins for o in headers.get(b"origin", []))
+            and all(
+                site in ("same-origin", "none")
+                for site in headers.get(b"sec-fetch-site", [])
+            )
+        )
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and not self.is_local(scope):
+            await send(
+                {
+                    "type": "http.response.start",
+                    "status": 403,
+                    "headers": [(b"content-type", b"text/plain; charset=utf-8")],
+                }
+            )
+            await send({"type": "http.response.body", "body": b"Forbidden"})
+            return
+        await super().__call__(scope, receive, send)
 
 
 def previous_month(day: datetime) -> tuple[int, int]:
@@ -295,7 +336,13 @@ def create_app(
             headers={"Content-Disposition": f'attachment; filename="{last.filename}"'},
         )
 
-    return Litestar(
+    port = current_env().get("PORT") or DEFAULT_PORT
+    try:
+        port = int(port)
+    except ValueError:
+        pass  # not a port: unspecified behavior
+    return LocalApp(
+        port=port,
         route_handlers=[
             home,
             connexion,

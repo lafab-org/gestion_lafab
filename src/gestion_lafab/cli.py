@@ -5,10 +5,9 @@ import webbrowser
 import uvicorn
 
 from gestion_lafab.app import create_app
-from gestion_lafab.config import read_env
+from gestion_lafab.config import DEFAULT_PORT, read_env
 
 HOST = "127.0.0.1"
-DEFAULT_PORT = 8000
 
 
 def main() -> None:

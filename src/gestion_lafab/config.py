@@ -4,6 +4,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+DEFAULT_PORT = 8000
 PAHEKO_VARIABLES = ("PAHEKO_URL", "PAHEKO_API_ID", "PAHEKO_API_TOKEN")
 
 
