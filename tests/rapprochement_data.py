@@ -43,6 +43,7 @@ LABELS = {
     32: "Initiation couture",
     33: "Initiation électro-portatif bois NV2",
     34: "Initiation soudage semi-auto",
+    35: "Initiation CNC Maslow",
 }
 
 

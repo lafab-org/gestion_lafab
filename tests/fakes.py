@@ -51,7 +51,7 @@ INSERT INTO services (id, label, duration) VALUES
     (32, 'Initiation couture', NULL),
     (33, 'Initiation électro-portatif bois NV2', NULL),
     (34, 'Initiation soudage semi-auto', NULL),
-    (35, 'Initiation nouvelle', NULL);
+    (35, 'Initiation CNC Maslow', NULL);
 CREATE TABLE plugin_pos_categories (id INTEGER NOT NULL PRIMARY KEY,
     name TEXT NOT NULL, account TEXT NULL);
 CREATE TABLE plugin_pos_products (id INTEGER NOT NULL PRIMARY KEY,
@@ -83,9 +83,9 @@ INSERT INTO plugin_pos_products (id, category, name, price)
 WOOD = [20, 21, 22, 25, 28, 29, 33]
 METAL = [27, 30, 34]
 SOFT = [24, 32]
-DIGITAL = [23, 31]
+DIGITAL = [23, 31, 35]
 # Activities that are not initiations of a category.
-NOT_INITIATIONS = [1, 19, 26, 35]
+NOT_INITIATIONS = [1, 19, 26]
 
 # Categories of the cash register (extension Caisse).
 CASH_INITIATIONS = 5

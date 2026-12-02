@@ -469,6 +469,7 @@ def test_tickets_and_cash(client, paheko):
         ("Soudage au poste Semi-Auto", 34),
         ("Découpeuse LASER", 23),
         ("Impression 3D débutants", 31),
+        ("CNC MASLOW", 35),
         ("Degauchisseuse", 22),
         ("Scie à format", 25),
         ("Tour à bois", 28),
