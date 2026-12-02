@@ -13,6 +13,7 @@ from tests.fakes import (
     CASH_METAL_SUPPLIES,
     CASH_TICKETS,
     ENV,
+    LOCAL,
     URL,
     Clock,
     FakePaheko,
@@ -49,7 +50,7 @@ def paheko() -> FakePaheko:
 @pytest.fixture
 def client(paheko):
     app = create_app(dict(ENV), paheko.transport(), Clock(NOW))
-    with TestClient(app) as c:
+    with TestClient(app, base_url=LOCAL) as c:
         yield c
 
 
@@ -867,7 +868,7 @@ def test_paheko_failed(paheko, setup, message, with_file):
     env = dict(ENV)
     app = create_app(env, paheko.transport(), Clock(NOW))
     export = [ticket("Avant", "09/10/2026 18:00", UNKNOWN)]
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         reconcile(client, export=export)
         setup(paheko, env)
         response = reconcile(client, export=export if with_file else None)

@@ -7,6 +7,7 @@ from gestion_lafab.app import create_app
 from tests.fakes import (
     DIGITAL,
     ENV,
+    LOCAL,
     MEMBERSHIP,
     METAL,
     NOT_INITIATIONS,
@@ -91,7 +92,7 @@ class Duplicates:
 
 def read(paheko: FakePaheko, now: datetime = NOW) -> Duplicates:
     app = create_app(dict(ENV), paheko.transport(), Clock(now))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/initiations/lecture")
     assert response.status_code == 200
     return Duplicates(sse_html(response.text))

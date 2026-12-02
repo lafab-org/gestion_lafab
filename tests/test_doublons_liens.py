@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from litestar.testing import TestClient
 
 from gestion_lafab.app import create_app
-from tests.fakes import DIGITAL, ENV, METAL, URL, Clock, FakePaheko, Member
+from tests.fakes import DIGITAL, ENV, LOCAL, METAL, URL, Clock, FakePaheko, Member
 from tests.stats_html import normalize, sse_html
 
 NOW = datetime(2026, 11, 10, 14, 32)
@@ -63,7 +63,7 @@ class _Links(HTMLParser):
 
 def links(paheko: FakePaheko, env: dict[str, str] | None = None):
     app = create_app(dict(ENV) if env is None else env, paheko.transport(), Clock(NOW))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/initiations/lecture")
     assert response.status_code == 200
     parser = _Links()

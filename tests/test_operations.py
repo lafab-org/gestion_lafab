@@ -3,12 +3,12 @@ import pytest
 from litestar.testing import TestClient
 
 from gestion_lafab.app import create_app
-from tests.fakes import ENV, URL, FakePaheko
+from tests.fakes import ENV, LOCAL, URL, FakePaheko
 
 
 def check(env: dict[str, str], paheko: FakePaheko) -> httpx.Response:
     app = create_app(env, paheko.transport())
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/connexion")
     assert response.status_code == 200
     return response
@@ -102,7 +102,7 @@ def test_unexpected(paheko, status):
 def test_initial_state_nothing_in_memory(paheko):
     paheko.registrations = [(7, 1, "2026-03-04"), (8, 23, "2026-03-04")]
     app = create_app(dict(ENV), paheko.transport())
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         adhesions = client.get("/adhesions").text
         initiations = client.get("/initiations").text
         csv = client.get("/initiations/rapprochement.csv")

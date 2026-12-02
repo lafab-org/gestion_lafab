@@ -32,7 +32,7 @@ def free_port() -> int:
 def server(paheko, clock):
     """The application served on a free port, with the simulated Paheko."""
     port = free_port()
-    app = create_app(dict(ENV), paheko.transport(), now=clock)
+    app = create_app(dict(ENV, PORT=str(port)), paheko.transport(), now=clock)
     config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
     srv = uvicorn.Server(config)
     thread = threading.Thread(target=srv.run, daemon=True)

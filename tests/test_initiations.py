@@ -9,6 +9,7 @@ from gestion_lafab.app import create_app
 from tests.fakes import (
     DIGITAL,
     ENV,
+    LOCAL,
     METAL,
     NOT_INITIATIONS,
     SOFT,
@@ -43,7 +44,7 @@ def read(
     paheko: FakePaheko, now: datetime = NOW, env: dict[str, str] | None = None
 ) -> InitiationStats:
     app = create_app(dict(ENV) if env is None else env, paheko.transport(), Clock(now))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/initiations/lecture")
     assert response.status_code == 200
     return InitiationStats(sse_html(response.text))
@@ -78,7 +79,7 @@ def test_ok_shows_statistics(paheko):
 def test_ok_replaces_reading(paheko):
     paheko.registrations = initiations((LASER, "2026-03-04"))
     app = create_app(dict(ENV), paheko.transport(), Clock(NOW))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         first = InitiationStats(sse_html(client.get("/initiations/lecture").text))
         paheko.registrations = initiations((LASER, "2026-03-04"), (LASER, "2026-03-05"))
         second = InitiationStats(sse_html(client.get("/initiations/lecture").text))
@@ -135,7 +136,7 @@ def test_failed_message(paheko, setup, message):
 def test_failed_after_success(paheko):
     paheko.registrations = initiations((LASER, "2026-03-04"))
     app = create_app(dict(ENV), paheko.transport(), Clock(NOW))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         client.get("/initiations/lecture")
         paheko.status = 500
         failed = InitiationStats(sse_html(client.get("/initiations/lecture").text))
@@ -328,7 +329,7 @@ def test_table(paheko):
 
 def read_html(paheko: FakePaheko, now: datetime = NOW) -> str:
     app = create_app(dict(ENV), paheko.transport(), Clock(now))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/initiations/lecture")
     assert response.status_code == 200
     return sse_html(response.text)

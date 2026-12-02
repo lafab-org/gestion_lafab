@@ -12,6 +12,7 @@ import httpx
 URL = "https://lafab.paheko.cloud"
 API_ID = "test-id"
 API_TOKEN = "test-token"
+LOCAL = "http://127.0.0.1:8000"  # where the application is served by default
 ENV = {"PAHEKO_URL": URL, "PAHEKO_API_ID": API_ID, "PAHEKO_API_TOKEN": API_TOKEN}
 
 MEMBERSHIP = 1

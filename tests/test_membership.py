@@ -5,7 +5,7 @@ import pytest
 from litestar.testing import TestClient
 
 from gestion_lafab.app import create_app
-from tests.fakes import ENV, MEMBERSHIP, OTHER_SERVICE, URL, Clock, FakePaheko
+from tests.fakes import ENV, LOCAL, MEMBERSHIP, OTHER_SERVICE, URL, Clock, FakePaheko
 from tests.stats_html import Stats, chart_texts, sse_html, table_rows
 
 NOW = datetime(2026, 11, 10, 14, 32)
@@ -34,7 +34,7 @@ def read(
     paheko: FakePaheko, now: datetime = NOW, env: dict[str, str] | None = None
 ) -> tuple[httpx.Response, Stats]:
     app = create_app(dict(ENV) if env is None else env, paheko.transport(), Clock(now))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/adhesions/lecture")
     assert response.status_code == 200
     return response, Stats(sse_html(response.text))
@@ -59,7 +59,7 @@ def test_ok_shows_statistics(paheko):
 def test_ok_replaces_reading(paheko):
     paheko.registrations = adhesions("2025-03-04")
     app = create_app(dict(ENV), paheko.transport(), Clock(NOW))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         first = Stats(sse_html(client.get("/adhesions/lecture").text))
         paheko.registrations = adhesions("2025-03-04", "2025-03-05")
         second = Stats(sse_html(client.get("/adhesions/lecture").text))
@@ -115,7 +115,7 @@ def test_failed_message(paheko, setup, message):
 def test_failed_after_success(paheko):
     paheko.registrations = adhesions("2025-03-04")
     app = create_app(dict(ENV), paheko.transport(), Clock(NOW))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         client.get("/adhesions/lecture")
         paheko.status = 500
         failed = Stats(sse_html(client.get("/adhesions/lecture").text))
@@ -391,7 +391,7 @@ def test_indicator_29_february(paheko):
 
 def read_html(paheko: FakePaheko, now: datetime = NOW) -> str:
     app = create_app(dict(ENV), paheko.transport(), Clock(now))
-    with TestClient(app) as client:
+    with TestClient(app, base_url=LOCAL) as client:
         response = client.get("/adhesions/lecture")
     assert response.status_code == 200
     return sse_html(response.text)

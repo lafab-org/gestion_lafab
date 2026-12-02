@@ -10,6 +10,7 @@ from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import httpx
 import pytest
 from playwright.sync_api import Page, expect
 
@@ -26,7 +27,13 @@ from tests.fakes import (
     basic_auth,
     run_sql,
 )
-from tests.rapprochement_data import ALICE, BRUNO, export_bytes, ticket
+from tests.rapprochement_data import (
+    ALICE,
+    BRUNO,
+    FORM_MONTH,
+    export_bytes,
+    ticket,
+)
 from tests.stats_html import month_label
 
 REPO = Path(__file__).resolve().parent.parent
@@ -341,5 +348,61 @@ def test_prepare_initiations_import(tmp_path, paheko_server, page: Page):
             info.value.suggested_filename
             == f"rapprochement-initiations-{year}-{month:02d}.csv"
         )
+    finally:
+        stop(process)
+
+
+# /scenarios/site-malveillant
+def test_malicious_site(tmp_path, paheko_server, page: Page):
+    year, month = 2026, 10
+    paheko_server.members = [ALICE]
+    export = tmp_path / "Ticket.json"
+    export.write_bytes(
+        export_bytes(
+            [
+                ticket(
+                    "Initiation à la découpeuse laser",
+                    f"09/{month:02d}/{year} 18:00",
+                    ALICE.email,
+                )
+            ]
+        )
+    )
+    write_env(tmp_path, paheko_server.url)
+    process, opened = launch(tmp_path)
+    try:
+        url = wait_for(opened, timeout=30)
+        goto_when_up(page, url)
+        page.get_by_role("link", name="Initiations").click()
+        page.get_by_role("link", name="Rapprochement").click()
+        page.locator("input[type=month]").fill(f"{year}-{month:02d}")
+        page.locator("input[type=file]").set_input_files(str(export))
+        page.get_by_role("button", name="Rapprocher").click()
+        expect(page.get_by_role("table").get_by_role("row")).to_have_count(2)
+        queries = len(paheko_server.queries)
+        csv_url = url.rstrip("/") + "/initiations/rapprochement.csv"
+        before = httpx.get(csv_url).content
+
+        attacks = [
+            {"Host": "evil.example"},
+            {"Origin": "https://evil.example"},
+            {"Sec-Fetch-Site": "cross-site"},
+        ]
+        for headers in attacks:
+            for path in ("/initiations/lecture", "/initiations/rapprochement.csv"):
+                assert (
+                    httpx.get(url.rstrip("/") + path, headers=headers).status_code
+                    == 403
+                )
+            forged = httpx.post(
+                url.rstrip("/") + "/initiations/rapprochement",
+                data={FORM_MONTH: "2026-09"},
+                headers=headers,
+            )
+            assert forged.status_code == 403
+
+        assert httpx.get(csv_url).content == before
+        assert len(paheko_server.queries) == queries
+        expect(page.get_by_role("table").get_by_role("row")).to_have_count(2)
     finally:
         stop(process)
