@@ -72,7 +72,8 @@ catégorie :
 - métal : 27 Initiation soudage électrode enrobée, 30 Initiation
   soudage TIG, 34 Initiation soudage semi-auto ;
 - souple : 24 Initiation projet cordonnerie, 32 Initiation couture ;
-- numérique : 23 Initiation laser, 31 Initiation impression 3D.
+- numérique : 23 Initiation laser, 31 Initiation impression 3D,
+  35 Initiation CNC Maslow.
 
 ## Initiation
 
@@ -178,6 +179,7 @@ vente :
 - 34 : « semi-auto » ;
 - 23 : « laser » ;
 - 31 : « impression 3d » ;
+- 35 : « maslow » ;
 - 22 : « dégau » ;
 - 25 : « scie » ;
 - 28 : « tour » ;
