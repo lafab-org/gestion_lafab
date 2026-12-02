@@ -55,3 +55,20 @@ en novembre 2026. Les seules ventes d'initiation d'octobre sont :
   évidence.
 - Il clique sur `Télécharger le CSV` et obtient
   `rapprochement-initiations-2026-10.csv`.
+
+## Site malveillant
+
+Abus de l'acteur « site web malveillant » de /security/acteurs, contre
+les menaces /security/menaces/lecture-paheko,
+/security/menaces/relecture,
+/security/menaces/lecture-tibillet et
+/security/menaces/faux-rapprochement.
+
+Le fichier `.env` contient des identifiants Paheko valides ; un
+Rapprochement des initiations a été fait.
+
+- Le site envoie au serveur une requête d'un autre hôte (DNS
+  rebinding), puis une requête d'une autre origine, puis une requête
+  intersite : chacune est refusée.
+- La Page des initiations affiche toujours le Rapprochement fait avant,
+  et Paheko n'a reçu aucune requête de plus.

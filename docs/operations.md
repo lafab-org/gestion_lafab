@@ -2,8 +2,21 @@
 
 ## Généralités
 
-- [acces] Toute requête reçue par le serveur est servie, quelle que
-  soit sa provenance.
+Les cas [hote], [origine] et [intersite] s'appliquent avant les cas de
+toute opération : une requête qu'ils refusent n'atteint aucune
+opération.
+
+- [hote] Une requête dont l'en-tête `Host` est absent, ou n'est ni
+  `127.0.0.1:<port>` ni `localhost:<port>` : refusée, `403`, où
+  `<port>` est le port d'écoute de /technical/lancement-et-configuration.
+- [origine] Une requête dont l'en-tête `Origin` est présent et n'est ni
+  `http://127.0.0.1:<port>` ni `http://localhost:<port>` : refusée,
+  `403`.
+- [intersite] Une requête dont l'en-tête `Sec-Fetch-Site` est présent
+  et ne vaut ni `same-origin` ni `none` : refusée, `403`.
+- [servie] Une requête qu'aucun des trois cas précédents ne refuse est
+  traitée par l'opération qu'elle demande, sans autre condition de
+  provenance.
 - [failed] Une lecture de Paheko en échec : configuration absente,
   identifiants refusés, API injoignable ou toute autre réponse : refusé,
   avec le message du cas correspondant de

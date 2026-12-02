@@ -27,16 +27,25 @@ comptes ne sont pas des acteurs.
 
 - [lecture-paheko] Un site lit les données Paheko affichées ou
   téléchargées.
-  - Acceptée : les données Paheko affichées ou téléchargées, quand
-    l'utilisateur visite le site pendant que l'application tourne.
+  - Mitigated: requêtes d'un autre hôte, d'une autre origine ou intersites refusées.
+    - /operations/generalites/hote
+    - /operations/generalites/origine
+    - /operations/generalites/intersite
 - [relecture] Un site relance une lecture de Paheko.
-  - Acceptée : une lecture à jour, que l'utilisateur aurait pu lancer.
+  - Mitigated: requêtes d'un autre hôte, d'une autre origine ou intersites refusées.
+    - /operations/generalites/hote
+    - /operations/generalites/origine
+    - /operations/generalites/intersite
 - [lecture-tibillet] Un site lit les données TiBillet du
   rapprochement en mémoire.
-  - Acceptée : le dernier rapprochement, quand l'utilisateur visite le
-    site pendant que l'application tourne.
+  - Mitigated: requêtes d'un autre hôte, d'une autre origine ou intersites refusées.
+    - /operations/generalites/hote
+    - /operations/generalites/origine
+    - /operations/generalites/intersite
 - [faux-rapprochement] Un site remplace le rapprochement en mémoire
   (faux Export des tickets, aucun export ou autre mois), qui fausse les
   données Paheko après import du CSV.
-  - Acceptée : des lignes fausses ou manquantes dans le CSV, que
-    l'utilisateur relit une à une avant tout import dans Paheko.
+  - Mitigated: requêtes d'un autre hôte, d'une autre origine ou intersites refusées.
+    - /operations/generalites/hote
+    - /operations/generalites/origine
+    - /operations/generalites/intersite
