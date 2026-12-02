@@ -1,5 +1,14 @@
 # Opérations
 
+## Généralités
+
+- [failed] Une lecture de Paheko en échec : configuration absente,
+  identifiants refusés, API injoignable ou toute autre réponse : refusé,
+  avec le message du cas correspondant de
+  /operations/tester-la-connexion, celui de
+  /operations/tester-la-connexion/unexpected pour une réponse qui
+  accepte les identifiants sans résultat lisible.
+
 ## État initial
 
 Trigger: le lancement de l'application.
@@ -34,12 +43,7 @@ contenu de la Page des adhésions.
 
 - [ok] L'API accepte les identifiants et renvoie le résultat de la
   requête : la Lecture Paheko est remplacée.
-- [failed] Configuration absente, identifiants refusés, API
-  injoignable ou toute autre réponse : refusé, avec le message du cas
-  correspondant de /operations/tester-la-connexion, celui de
-  /operations/tester-la-connexion/unexpected pour une réponse qui
-  accepte les identifiants sans résultat lisible ; la Lecture Paheko
-  gardée en mémoire ne change pas.
+- [failed] /operations/generalites/failed s'applique.
 
 ## Lire les initiations
 
@@ -51,12 +55,7 @@ contenu de la Page des initiations.
 
 - [ok] L'API accepte les identifiants et renvoie le résultat de la
   requête : la Lecture des initiations est remplacée.
-- [failed] Configuration absente, identifiants refusés, API
-  injoignable ou toute autre réponse : refusé, avec le message du cas
-  correspondant de /operations/tester-la-connexion, celui de
-  /operations/tester-la-connexion/unexpected pour une réponse qui
-  accepte les identifiants sans résultat lisible ; la Lecture des
-  initiations gardée en mémoire ne change pas.
+- [failed] /operations/generalites/failed s'applique.
 
 ## Rapprocher les initiations
 
@@ -115,16 +114,9 @@ Cas :
   champ de /model/billet absent ou qui n'est pas un texte, ou un
   `event_datetime` qui n'est pas une date et une heure valides au
   format `JJ/MM/AAAA HH:MM` : refusé,
-  `Export des tickets illisible.` ; le rapprochement gardé en mémoire
-  ne change pas.
+  `Export des tickets illisible.`
 - [failed] Export des tickets lisible ou aucun fichier envoyé, mais
-  Paheko en échec (configuration absente, identifiants refusés, API
-  injoignable ou toute autre réponse) : refusé,
-  avec le message du cas correspondant de
-  /operations/tester-la-connexion, celui de
-  /operations/tester-la-connexion/unexpected pour une réponse qui
-  accepte les identifiants sans résultat lisible ; le rapprochement gardé en mémoire
-  ne change pas.
+  Paheko en échec : refusé comme /operations/generalites/failed.
 
 ## Télécharger le rapprochement
 

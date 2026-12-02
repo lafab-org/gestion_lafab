@@ -28,7 +28,7 @@ Affiche, selon l'état :
 
 ## Page des adhésions
 
-À `/adhesions`. Disposition : [design/page-des-adhesions.html](design/page-des-adhesions.html).
+À `/adhesions`. Disposition : [_design/page-des-adhesions.html](_design/page-des-adhesions.html).
 
 Affiche, de haut en bas :
 - [title] le titre `Adhésions`, et un lien `Accueil` vers la Page
@@ -113,7 +113,7 @@ de janvier à décembre, puis `Total`.
 
 ## Page des initiations
 
-À `/initiations`. Disposition : [design/page-des-initiations.html](design/page-des-initiations.html).
+À `/initiations`. Disposition : [_design/page-des-initiations.html](_design/page-des-initiations.html).
 
 Affiche, de haut en bas :
 - [title] le titre `Initiations`, et un lien `Accueil` vers la Page
@@ -207,7 +207,7 @@ catégorie, dans l'ordre bois, métal, souple, numérique, puis `Total`.
 ## Page du rapprochement des initiations
 
 À `/initiations/rapprochement`. Disposition :
-[design/page-du-rapprochement-des-initiations.html](design/page-du-rapprochement-des-initiations.html).
+[_design/page-du-rapprochement-des-initiations.html](_design/page-du-rapprochement-des-initiations.html).
 
 Affiche, de haut en bas :
 - [title] le titre `Rapprochement des initiations`, et un lien

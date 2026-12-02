@@ -6,5 +6,6 @@
 - [operations.md](operations.md) : ce que fait chaque action, et son
   interface HTTP.
 - [ui.md](ui.md) : les pages et leurs actions.
-- [design/](design/) : maquettes, vérifiées à l'œil.
+- [_design/](_design/) : maquettes, vérifiées à l'œil.
 - [scenarios.md](scenarios.md) : usage typique.
+- [security.md](security.md) : modèle de menaces.
