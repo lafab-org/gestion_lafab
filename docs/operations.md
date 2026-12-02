@@ -2,6 +2,8 @@
 
 ## Généralités
 
+- [acces] Toute requête reçue par le serveur est servie, quelle que
+  soit sa provenance.
 - [failed] Une lecture de Paheko en échec : configuration absente,
   identifiants refusés, API injoignable ou toute autre réponse : refusé,
   avec le message du cas correspondant de
